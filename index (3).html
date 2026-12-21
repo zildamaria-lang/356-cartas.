@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>365 Cartas Para Você</title>
+<meta name="claude:search" content="Diário romântico com 365 cartas, uma para cada dia de 2027, sob um céu estrelado. Permite escrever, guardar e abrir cartinhas de amor. Visual preto e rosa.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--preto:#000;--claro:#ffd9e4;--antigo:#c98596;--escuro:#6e2440;--branco:#fff8fa;--tinta:#4a1529;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--preto);color:var(--branco);font:500 16px/1.7 Quicksand,system-ui,sans-serif}
+h1,h2,.cur{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2}
+#ceu{position:fixed;inset:0;pointer-events:none}
+#ceu i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px #ffd9e4;animation:pisca 3s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.15}}
+.wrap{position:relative;max-width:1080px;margin:auto;padding:20px 16px;text-align:center}
+.topo{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--claro)}
+h1{font-size:clamp(2.8rem,9vw,5.4rem);color:var(--claro);margin-top:48px;text-shadow:0 0 24px #c9859688}
+h2{font-size:clamp(2.2rem,6vw,3.2rem);color:var(--claro)}
+section{margin-top:64px}
+.abre{max-width:640px;margin-inline:auto}
+.abre p{margin-top:14px}
+.escrever{background:var(--escuro);border-radius:28px;padding:28px 18px;max-width:720px;margin-inline:auto}
+textarea{width:100%;min-height:230px;margin-top:8px;padding:18px;border-radius:20px;border:2px solid var(--antigo);background:#fff5f8;color:var(--tinta);font:inherit;resize:vertical}
+textarea[readonly]{background:var(--claro)}
+button{font:700 1rem Quicksand,system-ui,sans-serif;cursor:pointer;border:0;border-radius:99px;padding:12px 24px;background:#f28cab;color:#3d0d1f}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid #fff}
+.acoes{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sec{background:transparent;color:var(--claro);border:1px solid var(--claro)}
+#aviso{min-height:1.7em;margin-top:10px}
+.barra{height:12px;background:#2b121c;border-radius:9px;overflow:hidden;max-width:460px;margin:8px auto 24px}
+.barra b{display:block;height:100%;width:0;background:linear-gradient(90deg,#c98596,#ffb3c9);transition:width .8s}
+#grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:10px}
+.c{border-radius:14px;padding:12px 4px;min-height:92px;font-size:.78rem;line-height:1.35;background:var(--claro);color:var(--tinta);opacity:.38;transition:transform .2s}
+.c span{display:block;font-size:1.2rem}
+.c.livre{opacity:.8}
+.c.hoje{opacity:1;outline:3px solid #fff;box-shadow:0 0 18px #ffb3c9}
+.c.cheia{opacity:1;background:linear-gradient(145deg,#ffc2d4,#e98ba8);box-shadow:0 0 12px #c98596aa}
+.c:not(:disabled):hover,.c:not(:disabled):active{transform:translateY(-4px) rotate(-2deg)}
+.c:disabled{opacity:.38}
+dialog{margin:auto;width:min(560px,92vw);max-height:85vh;overflow:auto;border:0;border-radius:24px;background:#fff0f4;color:var(--tinta);padding:0 22px 24px;text-align:center}
+dialog[open]{animation:abrir .6s ease}
+dialog::backdrop{background:#000b}
+.aba{height:64px;margin:0 -22px 10px;background:var(--antigo);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;animation:aba .8s ease}
+@keyframes abrir{from{opacity:0;transform:scale(.8) translateY(30px)}}
+@keyframes aba{from{transform:scaleY(-.6)}}
+#texto{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;margin:18px 0}
+.voa{position:fixed;bottom:20%;color:#ff8fb1;pointer-events:none;z-index:9;animation:voa 2s ease-out forwards}
+@keyframes voa{to{transform:translateY(-55vh) rotate(25deg);opacity:0}}
+#fim{display:none;font-size:2rem;color:var(--claro);margin-bottom:24px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="ceu" aria-hidden="true"></div>
+<main class="wrap">
+<header>
+  <div class="topo"><span id="data">01/01/2027</span><span>de Mavie, para Kleibinho</span></div>
+  <h1>Um Novo Ano, Um Novo Começo...</h1>
+  <p>365 dias, 365 oportunidades de lembrar o quanto você é especial.</p>
+</header>
+
+<section class="abre">
+  <h2>Para você:</h2>
+  <p>Eu não sei o que os próximos 365 dias vão nos reservar, mas sei que quero deixar um pedacinho de mim em cada um deles. Por isso, preparei este cantinho: para guardar palavras, sentimentos, lembranças e tudo aquilo que, às vezes, o coração sente, mas não consegue dizer em voz alta.</p>
+  <p>Cada quadradinho representa um dia, uma mensagem e um motivo para sorrir. Que, ao abrir cada carta, você consiga sentir um pouquinho de todo o carinho que existe aqui.</p>
+  <p>Feliz novo começo, meu amor. Que venham nossos 365 dias. ❤️</p>
+</section>
+
+<section class="escrever" id="escrever">
+  <h2>Uma cartinha para o dia de hoje...</h2>
+  <p id="qual"></p>
+  <div id="form">
+    <label for="msg">Escreva sua mensagem:</label>
+    <textarea id="msg" maxlength="20000" placeholder="Escreva aqui tudo aquilo que seu coração gostaria de dizer..."></textarea>
+    <div class="acoes">
+      <button id="salvar" disabled>Guardar minha cartinha ♡</button>
+      <button id="editar" class="sec" hidden>Editar cartinha</button>
+      <button id="cancelar" class="sec" hidden>Cancelar</button>
+    </div>
+    <div id="confirma" hidden><p>Editar vai substituir o texto guardado quando você salvar. Quer mesmo?</p>
+      <div class="acoes"><button id="sim">Sim, editar</button><button id="nao" class="sec">Não</button></div></div>
+  </div>
+  <p id="aviso" role="status"></p>
+  <div class="acoes"><button id="baixar" class="sec">Baixar cópia das cartas</button>
+  <label>Restaurar cópia: <input type="file" id="restaurar" accept=".json"></label></div>
+</section>
+
+<section>
+  <h2>365 pedacinhos de amor...</h2>
+  <p>Cada dia guarda uma palavra, um sentimento ou uma lembrança. Clique em cada cartinha para descobrir o que foi escrito.</p>
+  <p id="cont">0 de 365 cartinhas guardadas</p>
+  <div class="barra"><b id="prog"></b></div>
+  <p id="fim" class="cur">365 dias, 365 cartas e um coração cheio de coisas para te dizer. Obrigada por fazer parte de cada página dessa história. ❤️</p>
+  <div id="grade"></div>
+</section>
+<p class="cur" style="font-size:2rem;color:var(--antigo);margin-top:48px">de Mavie, para Kleibinho ♡</p>
+</main>
+
+<dialog id="carta">
+  <div class="aba"></div>
+  <h2 id="titulo" style="color:var(--escuro)"></h2>
+  <p id="quando"></p>
+  <p id="texto"></p>
+  <p style="font-size:2rem;color:#c4476d">♥</p>
+  <div class="acoes"><button id="fechar">Fechar carta</button><button id="mudar" class="sec" style="color:var(--tinta);border-color:var(--tinta)">Editar</button></div>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+for(let i=0;i<110;i++){const s=document.createElement('i'),t=Math.random()*2+1;
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${t}px;height:${t}px;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*4}s`;$('ceu').append(s)}
+
+const cartas={};let db=null,dona=false,pronto=false,sel=0,editando=false,tiles=[];
+const dataDe=n=>new Date(2027,0,n);
+const fmt=d=>d.toLocaleDateString('pt-BR');
+const id=n=>'d'+String(n).padStart(3,'0');
+const num=n=>String(n).padStart(2,'0');
+// 0 = antes de 2027; 366 = depois de 2027
+function hoje(){const a=new Date();if(a.getFullYear()<2027)return 0;if(a.getFullYear()>2027)return 366;
+  return Math.round((new Date(2027,a.getMonth(),a.getDate())-dataDe(1))/864e5)+1}
+const rascunho={get(n){try{return localStorage.getItem(id(n))||''}catch(e){return''}},
+  set(n,v){try{v?localStorage.setItem(id(n),v):localStorage.removeItem(id(n))}catch(e){}}};
+
+for(let n=1;n<=365;n++){const b=document.createElement('button');b.className='c';
+  b.innerHTML=`Carta do dia ${num(n)}<span>♡</span>`;
+  b.onclick=()=>cartas[n]?abrir(n):escolher(n,true);$('grade').append(b);tiles.push(b)}
+
+function pintar(){const h=hoje();
+  $('data').textContent=h===0?'01/01/2027':h>365?'31/12/2027':fmt(new Date());
+  let total=0;
+  tiles.forEach((b,i)=>{const n=i+1,c=!!cartas[n];if(c)total++;
+    b.className='c'+(c?' cheia':'')+(n===h?' hoje':'')+(!c&&n<h&&dona?' livre':'');
+    b.disabled=!c&&(n>h||!dona);
+    b.lastChild.textContent=c?'💌':'♡';b.title=fmt(dataDe(n))});
+  $('cont').textContent=`${total} de 365 cartinhas guardadas`;
+  $('prog').style.width=total/3.65+'%';
+  $('fim').style.display=total===365?'block':'none'}
+
+function escolher(n,rolar){if(editando&&n!==sel&&cartas[sel])rascunho.set(sel,$('msg').value);
+  sel=n;editando=false;mostrar(true);if(rolar)$('escrever').scrollIntoView({behavior:'smooth'})}
+
+function mostrar(trocar){const h=hoje(),c=cartas[sel],m=$('msg');
+  $('form').hidden=pronto&&!dona;
+  $('qual').textContent=h===0?`A primeira carta abre em 01/01/2027. Faltam ${Math.ceil((dataDe(1)-new Date())/864e5)} dias.`
+    :sel?`${fmt(dataDe(sel))}, carta do dia ${num(sel)}`:'';
+  if(pronto&&!dona)$('qual').textContent+=' Clique numa cartinha com 💌 para ler.';
+  if(trocar)m.value=sel?(c?c.texto:rascunho.get(sel)):'';
+  m.readOnly=!!c&&!editando;m.disabled=!sel;
+  $('salvar').disabled=!(pronto&&dona&&sel);$('salvar').hidden=!!c&&!editando;
+  $('editar').hidden=!c||editando;$('cancelar').hidden=!editando;$('confirma').hidden=true}
+
+function abrir(n){const c=cartas[n];sel=sel||0;$('titulo').textContent='Carta do dia '+num(n);
+  $('quando').textContent=`Para o dia ${fmt(dataDe(n))}. Escrita em ${fmt(new Date(c.escritaEm))}.`;
+  $('texto').textContent=c.texto;$('mudar').hidden=!dona;
+  $('mudar').onclick=()=>{$('carta').close();escolher(n,true);$('confirma').hidden=false};
+  $('carta').showModal()}
+$('fechar').onclick=()=>$('carta').close();
+
+$('msg').oninput=()=>{if(sel&&!cartas[sel])rascunho.set(sel,$('msg').value)};
+$('editar').onclick=()=>$('confirma').hidden=false;
+$('sim').onclick=()=>{editando=true;mostrar(false);$('msg').focus()};
+$('nao').onclick=()=>$('confirma').hidden=true;
+$('cancelar').onclick=()=>escolher(sel);
+
+function festa(){for(let i=0;i<22;i++){const s=document.createElement('span');s.className='voa';
+  s.textContent=i%3?'♥':'✨';s.style.cssText=`left:${Math.random()*95}%;font-size:${14+Math.random()*24}px;animation-delay:${Math.random()*.6}s`;
+  document.body.append(s);setTimeout(()=>s.remove(),2800)}}
+
+$('salvar').onclick=async()=>{const n=sel,texto=$('msg').value.trim();
+  if(!texto){$('aviso').textContent='Escreva algumas palavras antes de guardar.';return}
+  $('salvar').disabled=true;$('aviso').textContent='Guardando...';
+  try{const ref=db.doc('cartas/'+id(n));
+    if(!editando&&(await ref.get()).exists){$('aviso').textContent='Este dia já tem uma carta guardada. Nada foi substituído.';return}
+    const nova={texto,escritaEm:cartas[n]?.escritaEm||new Date().toISOString()};
+    await ref.set(nova);cartas[n]=nova;rascunho.set(n,'');editando=false;
+    pintar();mostrar(true);festa();$('aviso').textContent='Sua cartinha foi guardada com muito amor! ♡'}
+  catch(e){$('aviso').textContent='Não foi possível guardar. Seu texto continua aqui, tente de novo.';$('salvar').disabled=false}};
+
+// Fora do Claude (ex.: GitHub Pages), as cartas ficam salvas neste navegador
+const CHAVE='cartas365';
+const ler=()=>JSON.parse(localStorage.getItem(CHAVE)||'{}');
+const gravar=o=>localStorage.setItem(CHAVE,JSON.stringify(o));
+const bancoLocal={
+  doc:p=>{const k=p.split('/')[1];return{get:async()=>({exists:!!ler()[k]}),set:async v=>{const o=ler();o[k]=v;gravar(o)}}},
+  collection:()=>({limit:()=>({onSnapshot:(ok,erro)=>{try{ok({metadata:{fromCache:false},docs:Object.entries(ler()).map(([id,v])=>({id,data:()=>v}))})}catch(e){erro(e)}}})})
+};
+$('baixar').onclick=()=>{const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(ler())],{type:'application/json'}));a.download='minhas-cartas.json';a.click()};
+$('restaurar').onchange=async e=>{try{const novas=JSON.parse(await e.target.files[0].text()),o=ler();
+  for(const k in novas)if(/^d\d{3}$/.test(k)&&!o[k]&&typeof novas[k].texto==='string')o[k]=novas[k];
+  gravar(o);location.reload()}catch(x){$('aviso').textContent='Não consegui ler esse arquivo de cópia.'}};
+
+(async()=>{
+  sel=hoje()>=1&&hoje()<=365?hoje():0;pintar();mostrar(true);
+  const falha=()=>$('aviso').textContent='Não consegui abrir as cartas neste navegador. Verifique se o armazenamento está permitido.';
+  try{db=bancoLocal;dona=true;
+    db.collection('cartas').limit(400).onSnapshot(snap=>{
+      if(snap.metadata?.fromCache===false||snap.docs.length)
+      snap.docs.forEach(d=>cartas[+d.id.slice(1)]=d.data());
+      const primeira=!pronto;if(snap.metadata?.fromCache!==true)pronto=true;
+      pintar();if(!editando)mostrar(primeira&&pronto&&!$('msg').value||!!cartas[sel])},falha);
+  }catch(e){falha()}
+})();
+let dia=hoje();setInterval(()=>{if(hoje()!==dia){dia=hoje();pintar();if(!editando)escolher(dia>=1&&dia<=365?dia:0)}},60000);
+</script>
+</body>
+</html>
